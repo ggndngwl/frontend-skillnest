@@ -15,7 +15,7 @@ function Profile() {
       setUser(storedUser);
 
       axios
-        .get(`https://skillnest-lwhm.onrender.com/api/enrollments/${storedUser.id}`)
+        .get(`http://localhost:5000/api/enrollments/${storedUser.id}`)
         .then((res) => {
           setEnrollments(res.data);
         })

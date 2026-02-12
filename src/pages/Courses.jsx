@@ -15,7 +15,7 @@ const Courses = () => {
   useEffect(() => {
     const fetchCourses = async () => {
       try {
-        const res = await axios.get("https://skillnest-lwhm.onrender.com/api/courses");
+        const res = await axios.get("http://localhost:5000/api/courses");
         setCourses(res.data);
       } catch (error) {
         console.error("Error fetching courses:", error);
@@ -34,7 +34,7 @@ const Courses = () => {
 
       try {
         const res = await axios.get(
-          `https://skillnest-lwhm.onrender.com/api/enrollments/${user.id}` // ✅ FIXED
+          `http://localhost:5000/api/enrollments/${user.id}` // ✅ FIXED
         );
 
         const enrolledIds = res.data.map((e) => e.course._id);
@@ -58,7 +58,7 @@ const Courses = () => {
       setEnrollingId(courseId);
 
       const res = await axios.post(
-        "https://skillnest-lwhm.onrender.com/api/enrollments",
+        "http://localhost:5000/api/enrollments",
         {
           userId: user.id, // ✅ FIXED
           courseId,

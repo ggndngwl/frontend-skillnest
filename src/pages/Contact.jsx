@@ -1,6 +1,8 @@
 import { useState } from "react";
 import axios from "axios";
+import API_URL from "../config";
 import "./Contact.css";
+
 
 function Contact() {
   const [formData, setFormData] = useState({
@@ -20,10 +22,7 @@ function Contact() {
     e.preventDefault();
 
     try {
-      await axios.post(
-  "https://skillnest-lwhm.onrender.com/api/contact",
-  formData
-);
+      await axios.post(`${API_URL}/api/contact`, formData);
 
       alert("Message sent successfully!");
       setFormData({ name: "", email: "", message: "" });
