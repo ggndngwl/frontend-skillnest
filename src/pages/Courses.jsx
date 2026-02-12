@@ -9,7 +9,6 @@ const Courses = () => {
   const [enrollingId, setEnrollingId] = useState(null);
 
   const user = JSON.parse(localStorage.getItem("user"));
-  const token = localStorage.getItem("token");
 
   // Fetch all courses
   useEffect(() => {
