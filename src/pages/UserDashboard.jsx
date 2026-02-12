@@ -14,7 +14,7 @@ const UserDashboard = () => {
 
       try {
         const res = await axios.get(
-          `http://https://skillnest-lwhm.onrender.com/api/enrollments/${user._id}`
+          `http://skillnest-lwhm.onrender.com/api/enrollments/${user._id}`
         );
         setEnrollments(res.data);
       } catch (error) {
