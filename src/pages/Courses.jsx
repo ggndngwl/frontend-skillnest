@@ -34,7 +34,7 @@ const Courses = () => {
 
       try {
         const res = await axios.get(
-          `http://localhost:5000/api/enrollments/${user.id}` // ✅ FIXED
+          `https://skillnest-lwhm.onrender.com/api/enrollments/${user.id}` // ✅ FIXED
         );
 
         const enrolledIds = res.data.map((e) => e.course._id);
@@ -58,7 +58,7 @@ const Courses = () => {
       setEnrollingId(courseId);
 
       const res = await axios.post(
-        "http://localhost:5000/api/enrollments",
+        "https://skillnest-lwhm.onrender.com/api/enrollments",
         {
           userId: user.id, // ✅ FIXED
           courseId,
