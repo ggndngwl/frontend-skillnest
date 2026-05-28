@@ -24,27 +24,9 @@
   color: #e5e7eb;
 }
 
-.course-type {
-  display: inline-block;
+.course-info h2 {
+  font-size: 28px;
   margin-bottom: 12px;
-  font-size: 13px;
-  font-weight: 600;
-  color: #6366f1;
-}
-
-.course-detail-card h1 {
-  font-size: 36px;
-  margin-bottom: 12px;
-}
-
-.course-duration {
-  font-size: 14px;
-  margin-bottom: 20px;
-  color: #6b7280;
-}
-
-.dark .course-duration {
-  color: #9ca3af;
 }
 
 .course-description {
@@ -71,13 +53,18 @@
   flex-wrap: wrap;
 }
 
-.enroll-btn {
+.enroll-btn,
+.back-btn {
   padding: 14px 28px;
-  background: linear-gradient(135deg, #4f46e5, #6366f1);
-  color: white;
   border-radius: 12px;
   font-weight: 600;
   text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.enroll-btn {
+  background: linear-gradient(135deg, #4f46e5, #6366f1);
+  color: white;
 }
 
 .enroll-btn:hover {
@@ -85,12 +72,8 @@
 }
 
 .back-btn {
-  padding: 14px 28px;
   border: 2px solid #4f46e5;
   color: #4f46e5;
-  border-radius: 12px;
-  text-decoration: none;
-  font-weight: 600;
 }
 
 .back-btn:hover {
@@ -98,7 +81,160 @@
   color: white;
 }
 
-/* NOT FOUND */
-.not-found {
-  text-align: center;
+/* ✅ Progress Bar */
+.progress-box {
+  margin: 20px 0;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 12px;
+  background: #e5e7eb;
+  border-radius: 6px;
+  overflow: hidden;
+  margin: 8px 0;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(135deg, #4f46e5, #6366f1);
+  transition: width 0.4s ease;
+}
+
+.progress-btn {
+  margin-top: 10px;
+  padding: 10px 20px;
+  background: #10b981;
+  color: white;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.progress-btn:hover {
+  background: #059669;
+}
+
+/* ✅ Certificate Button */
+.certificate-btn {
+  margin-top: 12px;
+  padding: 12px 24px;
+  background: #2563eb;
+  color: white;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.certificate-btn:hover {
+  background: #1e40af;
+}
+
+/* ✅ Reviews Section */
+.reviews-section {
+  margin-top: 30px;
+}
+
+.review-card {
+  background: #f3f4f6;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+.add-review {
+  margin-top: 20px;
+}
+
+.add-review select,
+.add-review textarea {
+  width: 100%;
+  margin: 10px 0;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #d1d5db;
+}
+
+.add-review textarea {
+  min-height: 80px;
+}
+
+.add-review button {
+  background: #4f46e5;
+  color: white;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.add-review button:hover {
+  background: #4338ca;
+}
+
+/* ✅ Responsive image (nominal size) */
+.detail-image {
+  width: 100%;
+  max-width: 300px;   /* cap size on larger screens */
+  height: auto;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  display: block;
+  margin-left: auto;
+  margin-right: auto; /* center image */
+}
+
+/* 📱 Tablet adjustments */
+@media (max-width: 768px) {
+  .course-detail-card {
+    padding: 20px;
+  }
+
+  .course-info h2 {
+    font-size: 22px;
+  }
+
+  .course-description {
+    font-size: 14px;
+  }
+
+  .detail-image {
+    max-width: 240px; /* shrink image on tablets */
+  }
+}
+
+/* 📱 Mobile adjustments */
+@media (max-width: 480px) {
+  .course-detail {
+    padding: 80px 16px 40px;
+  }
+
+  .course-detail-card {
+    padding: 16px;
+    border-radius: 12px;
+  }
+
+  .course-info h2 {
+    font-size: 20px;
+  }
+
+  .course-description {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .detail-image {
+    max-width: 200px; /* keep image nominal on mobile */
+  }
+
+  .enroll-btn,
+  .back-btn,
+  .certificate-btn {
+    width: 100%; /* stack buttons full width */
+    text-align: center;
+  }
 }

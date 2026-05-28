@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import axios from "axios";
+import API from "../services/api"; // ✅ use your Axios instance
 import "./Profile.css";
 
 function Profile() {
@@ -14,8 +14,8 @@ function Profile() {
     if (storedUser) {
       setUser(storedUser);
 
-      axios
-        .get(`http://localhost:5000/api/enrollments/${storedUser.id}`)
+      // ✅ use _id instead of id
+      API.get(`/api/enrollments/${storedUser._id}`)
         .then((res) => {
           setEnrollments(res.data);
         })
@@ -40,6 +40,12 @@ function Profile() {
       };
       reader.readAsDataURL(file);
     }
+  };
+
+  const handleLogout = () => {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+    window.location.href = "/login"; 
   };
 
   if (!user) {
@@ -82,6 +88,11 @@ function Profile() {
             <p>Status</p>
           </div>
         </div>
+
+        {/* ✅ Logout button */}
+        <button onClick={handleLogout} className="logout-btn">
+          Logout
+        </button>
       </div>
 
       <div className="enrollment-section">
@@ -91,16 +102,21 @@ function Profile() {
           <p>No courses enrolled yet.</p>
         ) : (
           <div className="course-grid">
-            {enrollments.map((item) => (
-              <div key={item._id} className="course-card">
-                <img
-                  src={item.course.image}
-                  alt={item.course.title}
-                />
-                <h4>{item.course.title}</h4>
-                <p>{item.course.description}</p>
-              </div>
-            ))}
+            {enrollments.map((item) => {
+              if (!item.course) return null;
+
+              return (
+                <div key={item._id} className="course-card">
+                  <img
+                    src={item.course.imageUrl || "/courses/default.webp"} // ✅ fallback
+                    alt={item.course.title}
+                    className="course-image"
+                  />
+                  <h4>{item.course.title}</h4>
+                  <p>{item.course.description}</p>
+                </div>
+              );
+            })}
           </div>
         )}
       </div>

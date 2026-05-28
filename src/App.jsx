@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Home from "./pages/Home";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
+import VerifyOtp from "./pages/VerifyOtp";   // ✅ import the new file
 import Profile from "./pages/Profile";
 import Courses from "./pages/Courses";
 import CourseDetail from "./pages/CourseDetail";
@@ -16,7 +17,6 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import ScrollToTop from "./components/ScrollToTop";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
-
 
 import "./App.css";
 
@@ -48,6 +48,7 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
+          <Route path="/verify-otp" element={<VerifyOtp />} /> {/* ✅ new route */}
 
           {/* Courses */}
           <Route path="/courses" element={<Courses />} />
@@ -58,8 +59,7 @@ function App() {
           <Route path="/terms" element={<Terms />} />
 
           <Route path="/about" element={<About />} />
-<Route path="/contact" element={<Contact />} />
-
+          <Route path="/contact" element={<Contact />} />
 
           {/* Protected */}
           <Route

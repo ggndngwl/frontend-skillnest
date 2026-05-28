@@ -7,7 +7,7 @@ function Home() {
     <>
       {/* HERO SECTION */}
       <div className="home">
-        <div className="home-left">
+        <div className="home-left slide-in-left">
           <h1>
             Welcome to <span>SkillNest</span>
           </h1>
@@ -17,22 +17,24 @@ function Home() {
           </p>
 
           <div className="btn-group">
-            <Link to="/register" className="btn primary">
+            <Link to="/register" className="btn primary fade-in-btn">
               Get Started
             </Link>
-            <Link to="/login" className="btn secondary">
+            <Link to="/login" className="btn secondary fade-in-btn delay-1">
               Login
             </Link>
-            <Link to="/profile" className="btn outline">
+            <Link to="/profile" className="btn outline fade-in-btn delay-2">
               Profile
             </Link>
           </div>
         </div>
 
-        <div className="home-right">
+        <div className="home-right slide-in-right">
+          {/* ✅ Local image from public/courses */}
           <img
-            src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f"
+            src="/courses/learning.png"
             alt="Learning"
+            className="hero-image"
           />
         </div>
       </div>
@@ -57,13 +59,6 @@ function Home() {
                 <p>{course.description}</p>
 
                 <div className="course-actions">
-                  <Link
-                    to={`/courses/${course.id}`}
-                    className="details-btn"
-                  >
-                    Details
-                  </Link>
-
                   <a
                     href={course.link}
                     target="_blank"

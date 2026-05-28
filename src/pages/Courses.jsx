@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { Link } from "react-router-dom"; 
 import axios from "axios";
 import "./Courses.css";
 
@@ -33,7 +34,7 @@ const Courses = () => {
 
       try {
         const res = await axios.get(
-          `http://localhost:5000/api/enrollments/${user.id}` // ✅ FIXED
+          `http://localhost:5000/api/enrollments/${user.id}`
         );
 
         const enrolledIds = res.data.map((e) => e.course._id);
@@ -56,16 +57,12 @@ const Courses = () => {
     try {
       setEnrollingId(courseId);
 
-      const res = await axios.post(
-        "http://localhost:5000/api/enrollments",
-        {
-          userId: user.id, // ✅ FIXED
-          courseId,
-        }
-      );
+      const res = await axios.post("http://localhost:5000/api/enrollments", {
+        userId: user.id,
+        courseId,
+      });
 
       alert(res.data.message);
-
       setEnrolledCourses([...enrolledCourses, courseId]);
     } catch (error) {
       alert(error.response?.data?.message || "Enrollment failed");
@@ -86,13 +83,17 @@ const Courses = () => {
       </div>
 
       <div className="courses-grid">
-        {courses.map((course) => {
+        {courses.map((course, index) => {
           const isEnrolled = enrolledCourses.includes(course._id);
 
           return (
-            <div key={course._id} className="course-card">
+            <div
+              key={course._id}
+              className="course-card fade-in"
+              style={{ animationDelay: `${index * 0.1}s` }}
+            >
               <img
-                src={course.image}
+                src={course.imageUrl}
                 alt={course.title}
                 className="course-image"
               />
@@ -101,26 +102,24 @@ const Courses = () => {
                 <h3>{course.title}</h3>
                 <p>{course.description}</p>
 
-                <div className="course-footer">
+                {/* ✅ New layout: price left, actions right */}
+                <div className="course-meta">
                   <span className="price">
                     {course.price === 0 ? "Free" : `₹${course.price}`}
                   </span>
 
-                  {isEnrolled ? (
-                    <button className="enrolled-btn" disabled>
-                      ✓ Enrolled
-                    </button>
-                  ) : (
-                    <button
-                      className="enroll-btn"
-                      onClick={() => handleEnroll(course._id)}
-                      disabled={enrollingId === course._id}
-                    >
-                      {enrollingId === course._id
-                        ? "Enrolling..."
-                        : "Enroll Now"}
-                    </button>
-                  )}
+                  <div className="course-actions">
+  {isEnrolled && (
+    <button className="enrolled-btn" disabled>
+      ✓ Enrolled
+    </button>
+  )}
+
+  <Link to={`/courses/${course._id}`} className="details-btn">
+    Details
+  </Link>
+</div>
+
                 </div>
               </div>
             </div>

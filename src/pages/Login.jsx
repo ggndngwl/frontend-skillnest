@@ -4,19 +4,12 @@ import API from "../services/api";
 import "./Login.css";
 
 function Login() {
-  const [form, setForm] = useState({
-    email: "",
-    password: "",
-  });
-
+  const [form, setForm] = useState({ email: "", password: "" });
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
   const handleChange = (e) => {
-    setForm({
-      ...form,
-      [e.target.name]: e.target.value,
-    });
+    setForm({ ...form, [e.target.name]: e.target.value });
   };
 
   const handleSubmit = async (e) => {
@@ -24,19 +17,20 @@ function Login() {
     setLoading(true);
 
     try {
-      const res = await API.post("/auth/login", form);
+      // ✅ Corrected endpoint: includes /api prefix
+      const res = await API.post("/api/auth/login", form);
 
+      // Save token and user info
       localStorage.setItem("token", res.data.token);
-
       const userData = {
         id: res.data._id,
         name: res.data.name,
         email: res.data.email,
         role: res.data.role,
       };
-
       localStorage.setItem("user", JSON.stringify(userData));
 
+      // Redirect to profile
       navigate("/profile");
     } catch (err) {
       alert(err.response?.data?.message || "Login failed");
